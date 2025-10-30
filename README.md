@@ -61,5 +61,54 @@ GitHub account for source code repository
     (d) Access the app via LoadBalancer DNS.
 
 
+  3. Configure Jenkins CI/CD
+
+  Install Jenkins and required plugins:
+
+    Git
+    Pipeline
+    Kubernetes CLI
+    AWS Credentials
+
+
+Create a Jenkins pipeline using jenkins/Jenkinsfile:
+
+Stages:
+
+Checkout code
+Build Docker image
+Push to ECR
+Deploy to EKS using kubectl
+
+Example snippet
+
+pipeline {
+  agent any
+  stages {
+    stage('Checkout') {
+      steps { git 'https://github.com/<your-repo>.git' }
+    }
+    stage('Build & Push') {
+      steps {
+        sh 'docker build -t <ecr-repo>:latest .'
+        sh 'docker push <ecr-repo>:latest'
+      }
+    }
+    stage('Deploy to EKS') {
+      steps { sh 'kubectl apply -f k8s/complete-demo.yaml' }
+    }
+  }
+}
+
+✅ Deliverables
+
+terraform/ → EKS infrastructure scripts
+k8s/ → Sock Shop Kubernetes manifests
+jenkins/ → Jenkins pipeline configuration
+README.md → Documentation
+
+
+
+
 
 
